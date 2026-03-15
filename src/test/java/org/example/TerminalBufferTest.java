@@ -18,10 +18,26 @@ class TerminalBufferTest {
     }
 
     @ParameterizedTest
-    @ValueSource(ints = { -1, 0 })
+    @ValueSource(ints = {-1, 0})
     void initBufferError(int size) {
         assertThrows(IllegalArgumentException.class, () -> new TerminalBuffer(size, 1, 1));
         assertThrows(IllegalArgumentException.class, () -> new TerminalBuffer(1, size, 1));
         assertThrows(IllegalArgumentException.class, () -> new TerminalBuffer(1, 1, size));
+    }
+
+    @Test
+    void writeEmptyBufferReadTest() {
+        var width = 10;
+        var tb = new TerminalBuffer(width, 10, 10);
+        tb.write("test");
+        assertEquals("test      ", tb.getLine(0));
+    }
+
+    @Test
+    void overwriteTest() {
+        var width = 10;
+        var tb = new TerminalBuffer(width, 10, 10);
+        tb.write("test");
+        assertEquals("test      ", tb.getLine(0));
     }
 }

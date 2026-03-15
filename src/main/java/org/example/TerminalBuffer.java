@@ -20,4 +20,7 @@ public class TerminalBuffer {
     public String getLine(int i) {
         return " ".repeat(this.width);
     }
+
+    public void write(String test) {
+    }
 }
